@@ -1,0 +1,321 @@
+/* AI对话目录导航 - 侧边栏样式 */
+
+/* 侧边栏容器 */
+#ai-nav-sidebar {
+  position: fixed;
+  top: 0;
+  right: -360px;
+  width: 340px;
+  height: 100vh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+  z-index: 999999;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', sans-serif;
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  color: #e4e4e7;
+}
+
+#ai-nav-sidebar.visible {
+  right: 0;
+}
+
+/* 标题栏 */
+.ai-nav-header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.ai-nav-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ai-nav-header-icon {
+  font-size: 20px;
+}
+
+.ai-nav-close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-nav-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* 统计信息 */
+.ai-nav-stats {
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #a1a1aa;
+  flex-shrink: 0;
+}
+
+.ai-nav-stats-count {
+  color: #818cf8;
+  font-weight: 600;
+}
+
+/* 消息列表容器 */
+.ai-nav-list-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.ai-nav-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ai-nav-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ai-nav-list-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.ai-nav-list-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 消息项 */
+.ai-nav-item {
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.ai-nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(129, 140, 248, 0.5);
+  transform: translateX(-4px);
+}
+
+.ai-nav-item:active {
+  transform: translateX(-2px);
+}
+
+.ai-nav-item-index {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 11px;
+  color: #818cf8;
+  background: rgba(129, 140, 248, 0.15);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.ai-nav-item-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e4e4e7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  padding-right: 40px;
+}
+
+/* 翻页控制 */
+.ai-nav-pagination {
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ai-nav-page-btn {
+  width: 40px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #e4e4e7;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-nav-page-btn:hover:not(:disabled) {
+  background: rgba(129, 140, 248, 0.3);
+  border-color: #818cf8;
+}
+
+.ai-nav-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ai-nav-page-info {
+  font-size: 14px;
+  color: #a1a1aa;
+  min-width: 80px;
+  text-align: center;
+}
+
+.ai-nav-page-current {
+  color: #818cf8;
+  font-weight: 600;
+}
+
+/* 空状态 */
+.ai-nav-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.ai-nav-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.ai-nav-empty-text {
+  font-size: 14px;
+  color: #71717a;
+  line-height: 1.6;
+}
+
+/* 搜索框 */
+.ai-nav-search {
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+.ai-nav-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #e4e4e7;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.ai-nav-search-input::placeholder {
+  color: #71717a;
+}
+
+.ai-nav-search-input:focus {
+  border-color: #818cf8;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 刷新按钮 */
+.ai-nav-refresh-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-nav-refresh-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 切换按钮（悬浮） */
+#ai-nav-toggle-btn {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 80px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px 0 0 12px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 999998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#ai-nav-toggle-btn:hover {
+  width: 48px;
+  box-shadow: -4px 0 20px rgba(102, 126, 234, 0.4);
+}
+
+#ai-nav-toggle-btn.hidden {
+  display: none;
+}
+
+/* 高亮动画 */
+@keyframes ai-nav-highlight {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(129, 140, 248, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(129, 140, 248, 0.3);
+  }
+}
+
+.ai-nav-highlight {
+  animation: ai-nav-highlight 1s ease-in-out 2;
+}
